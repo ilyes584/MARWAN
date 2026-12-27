@@ -1,0 +1,17 @@
+name: Build 3DS
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer libctru, citro2d, citro3d
+        run: dkp-pacman -Sy --noconfirm 3ds-dev
+      - name: Compiler
+        run: make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marwan-3ds
+          path: "*.3dsx"
+          if-no-files-found: error
